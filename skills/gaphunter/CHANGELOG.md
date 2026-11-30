@@ -6,10 +6,44 @@ Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [Semantic 
 
 ---
 
+## [2.1.0] — 2026-11-30
+
+### Changed
+- **Progressive loading**: `SKILL.md` cut from ~30K to under 20K characters. Boss Fight, Track Expansion and role starter packs moved to `references/tracks.md`; Adding a Repo, Scanning and Platform Notes moved to `references/deep-mode.md`. Text moved verbatim — no rule changes. Loaded only when needed, which helps small-context models (#1).
+- **Fallback**: if reference files can't be read, GapHunter says so once, builds a starter pack itself and runs as Light Mode.
+- **Description**: added "Use when…" trigger wording.
+- **Hero image**: 6.4 MB PNG inside the skill folder replaced by a compressed JPEG in `assets/` — installs no longer copy it.
+
+### Added
+- **`my progress`** command now defined in `SKILL.md` (was documented in README only).
+- **Validation**: `scripts/validate.py` checks frontmatter, the 20K limit, reference links and version/changelog match.
+
+### Fixed
+- **Manual install**: README pointed at a 404 URL (`main/gaphunter/SKILL.md`); now copies the full skill folder.
+- **`.snyk`**: issue codes `WO11`/`WO12` (letter O) corrected to `W011`/`W012`.
+- **Docs**: setup is 6 questions + placement test (not 7); `change focus to [role]` (not `[topic]`); ★★★ initial SM-2 interval is 15 in the 2.0.0 notes (was misprinted as 14).
+
+---
+
+## [2.0.2] — 2026-05-07
+
+### Fixed
+- Clarified HTTP request rule — `gh` and context7 are permitted tool calls.
+- Trimmed `SKILL.md` to keep Session Close inside the 20K post-compaction window.
+
+---
+
+## [2.0.1] — 2026-05-01
+
+### Fixed
+- Repo gate: added `move on` option and natural-language handling; options shown after daily goal.
+
+---
+
 ## [2.0.0] — 2026-05-01
 
 ### Added
-- **SM-2 spaced repetition**: Every mastered concept tracks `n` (pass count), `EF` (easiness 1.3–2.5), `I` (interval days). Due concepts surface on dashboard above new gaps. Initial values: ★→EF=1.5,I=1 · ★★→EF=2.0,I=6 · ★★★→EF=2.5,I=14. n=0 on first write always.
+- **SM-2 spaced repetition**: Every mastered concept tracks `n` (pass count), `EF` (easiness 1.3–2.5), `I` (interval days). Due concepts surface on dashboard above new gaps. Initial values: ★→EF=1.5,I=1 · ★★→EF=2.0,I=6 · ★★★→EF=2.5,I=15. n=0 on first write always.
 - **Placement test**: 3 cold challenges at First Run (item 1 / middle / last of starter pack). No stars — sets gap priority only (wrong=top · partial=mid · correct=bottom). Skippable.
 - **Boss Fight**: Triggers when GAPS empty or on `boss fight` command. Ambushes every ★★★ back-to-back. Threshold varies by level (60–90%). Pass → level up + new gap pack. Fail → failed concepts drop to ★★ with SM-2 penalty.
 - **Level system**: `LEVEL:` field tracks current role. Boss Fight pass updates PROFILE + LEVEL.

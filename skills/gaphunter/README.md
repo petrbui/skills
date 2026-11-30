@@ -1,7 +1,7 @@
 # GapHunter
 
 <p align="center">
-  <img src="hero.png" alt="GapHunter — Locating Knowledge Gaps" width="100%" />
+  <img src="../../assets/gaphunter-hero.jpg" alt="GapHunter — Locating Knowledge Gaps" width="100%" />
 </p>
 
 <p align="center">
@@ -32,22 +32,24 @@ Use the gaphunter skill
 <details>
 <summary>Manual install (Claude Code, Gemini CLI, other agents)</summary>
 
+Copy the whole `skills/gaphunter` folder — `SKILL.md` needs its `references/` files.
+
 **Claude Code**
 ```bash
-mkdir -p ~/.claude/skills/gaphunter
-curl -o ~/.claude/skills/gaphunter/SKILL.md \
-  https://raw.githubusercontent.com/petrbui/skills/main/gaphunter/SKILL.md
+git clone --depth 1 https://github.com/petrbui/skills /tmp/petrbui-skills
+mkdir -p ~/.claude/skills
+cp -r /tmp/petrbui-skills/skills/gaphunter ~/.claude/skills/
 ```
 
 **Gemini CLI**
 ```bash
-mkdir -p ~/.gemini/skills/gaphunter
-curl -o ~/.gemini/skills/gaphunter/SKILL.md \
-  https://raw.githubusercontent.com/petrbui/skills/main/gaphunter/SKILL.md
+git clone --depth 1 https://github.com/petrbui/skills /tmp/petrbui-skills
+mkdir -p ~/.gemini/skills
+cp -r /tmp/petrbui-skills/skills/gaphunter ~/.gemini/skills/
 ```
 
 **Cursor / GitHub Copilot / JetBrains AI / Other**
-Copy `SKILL.md` to your agent's skills directory.
+Copy the `skills/gaphunter` folder to your agent's skills directory.
 
 </details>
 
@@ -91,7 +93,7 @@ Copy `SKILL.md` to your agent's skills directory.
 
 **2. Start a session** — type `Use the gaphunter skill` in your AI assistant.
 
-**3. Answer 7 setup questions** (first run only) — role, stack, what you want to learn, experience, preferences, teaching style, and mode. Honest answers = better lessons.
+**3. Answer 6 setup questions** (first run only) — role, stack, what you want to learn, experience, teaching style, and mode — then take a 3-question placement test. Honest answers = better lessons.
 
 **4. Learn** — type `suggest` to let GapHunter pick, or `teach me [anything]` to choose yourself.
 
@@ -112,7 +114,7 @@ Copy `SKILL.md` to your agent's skills directory.
 | `my progress` | Show dashboard |
 | `export session` | Generate NotebookLM digest |
 | `switch to [format] mode` | Change teaching style |
-| `change focus to [topic]` | Switch learning focus without losing progress |
+| `change focus to [role]` | Switch track (e.g. AI Engineer) without losing progress |
 | `add repo [path or github:owner/repo]` | Add a repo to Deep Mode scanning |
 | `show repos` | List configured repos |
 | `remove repo [N]` | Remove a repo by number |
@@ -200,7 +202,7 @@ See the [`examples/`](examples/) folder for real session transcripts:
 
 - Progress saved to `~/.adaptive-teacher-progress.md` — fixed path, never user-supplied
 - Stores only topic names, stars, dates, achievement slugs — no code, no secrets, no personal data
-- Light Mode: zero file access
+- Light Mode: reads only its own skill files and the progress file — never your code
 - Deep Mode: never reads `.env`, credentials, keys, or secret files
 - GitHub repos scanned via `gh` API only — no cloning, no local file access outside configured repos
 - Delete the progress file anytime to fully reset — no data elsewhere
