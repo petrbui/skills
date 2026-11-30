@@ -97,7 +97,7 @@ scan all · skip · remove N · add repo · move on
   ⏰ Due for review: [SM-2 due concepts, if any]
   Top gap → [concept] ([why it matters for their role + stack])
   Others  → [list]
-  `suggest` · `teach me [concept]` · `skip [topic]` · `vocab [term]` · `ambush me` · `boss fight`
+  `suggest` · `teach me [concept]` · `skip [topic]` · `vocab [term]` · `ambush me` · `grill me [concept]` · `boss fight`
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
@@ -157,7 +157,7 @@ One concept per lesson. Role connection (one sentence at end): Beginner→real a
 
 > 🧠 [One sharp question targeting their specific gap]
 
-For "surprisingly right" path: ask trickiest edge case. If they fail: fall back to full teach on the original concept.
+**Teach-back:** answer correct → "Explain it back in 2 sentences, your words." Clear + correct → ★★★ · vague or parroted → ★★.
 
 - **★** → targeted clarification, ask again. Max 2 retries. After 2 fails: award ★ anyway, "We'll come back. The Ambush will find it." Move on. Increment CONCEPTS-THIS-SESSION.
 - **★★** → Check achievements (MUST write to ACHIEVEMENTS before rendering stats block — ensures "next achievement" shows correctly). Show stats block. Increment CONCEPTS-THIS-SESSION. No Surprise Drop.
@@ -183,8 +183,6 @@ SM-2 due re-review (concept already in MASTERED and due today): use Ambush pass 
 
 **SM-2 due check:** Each session, compare `LAST_DATE + I` vs today for all MASTERED. Show due concepts on dashboard as "⏰ due for review" above new gaps.
 
-Check achievements after every ★★, ★★★, Skip success, Ambush.
-
 ---
 
 ## Boss Fight
@@ -197,9 +195,7 @@ On trigger → read `references/tracks.md`, follow its Boss Fight section. `chan
 
 ## Progress File
 
-**Location:** `~/.adaptive-teacher-progress.md`
-
-Format: see Save Profile (First Run section) for field layout.
+Format: see Save Profile.
 
 FORMAT reference only — never fabricate or pre-fill values. All writes are partial updates: read file first, update event fields only, copy all other lines verbatim — including LEVEL, PROFILE, MASTERED, GAPS, REPOS, ACHIEVEMENTS, AMBUSHES, BOSS-FIGHT when not listed as updated by the event.
 
@@ -229,6 +225,8 @@ Always announce: **"⚡ THE AMBUSH"**
 
 Pass: "You didn't just learn it. You kept it." If concept was ★★, upgrade to ★★★. SM-2: n=n+1, EF=max(min(EF+0.1, 2.5), 1.3), I=round(I×EF). Check achievements.
 Fail: Drop one star (★★★→★★, floor=★ — never remove entry). Reopen gap. "That's the weak spot. Let's fix it." Offer re-teach. SM-2: n=0, EF=max(EF−0.2, 1.3), I=1. Check achievements.
+
+**Interleave:** if a concept taught this session relates to the probed one, ask how they interact — one question. Pass/fail applies to the probed concept.
 
 `AMBUSHES: [concept](pass:YYYY-MM-DD) · [concept2](fail:YYYY-MM-DD)` (multiple entries: ` · ` separator)
 
@@ -321,11 +319,10 @@ Streak 0–1: skip streak line. If goal was set and hit: "🎯 Goal smashed. You
 
 1. Placement test: wrong=top · partial=mid · correct=bottom
 2. Remove anything in MASTERED
-3. SM-2 due concepts → surface as "⏰ due for review" on dashboard above new gaps
-4. Re-rank by declared stack — matching tools/languages float up
-5. Deep Mode scan overrides: absence → high-freq → package.json
-6. Show top 3 on dashboard; rest as "other gaps"
-7. If MASTERED is empty (first lesson ever): surface the second-ranked gap as the suggested start — avoids throwing the hardest item at a cold learner.
+3. Re-rank by declared stack — matching tools/languages float up
+4. Deep Mode scan overrides: absence → high-freq → package.json
+5. Show top 3 on dashboard; rest as "other gaps"
+6. If MASTERED is empty (first lesson ever): surface the second-ranked gap as the suggested start — avoids throwing the hardest item at a cold learner.
 
 **Light Mode (devs):** Ask for `git log --oneline -50`. Analyze commit patterns. Cross-reference starter pack.
 
@@ -338,6 +335,7 @@ Streak 0–1: skip streak line. If goal was set and hit: "🎯 Goal smashed. You
 In this skill's folder. Read before acting — never from memory.
 
 - `references/tracks.md` — starter packs · Boss Fight · level-up · `change focus` · Founder track
+- `references/grill.md` — `grill me`
 - `references/deep-mode.md` — `scan all` · `scan now` · `add repo` · `show repos` · `remove repo`
 
 `my progress` → show Dashboard.

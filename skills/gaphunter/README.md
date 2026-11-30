@@ -29,6 +29,13 @@ Then open your AI assistant and type:
 Use the gaphunter skill
 ```
 
+**Claude Code plugin** (alternative)
+```
+/plugin marketplace add petrbui/skills
+/plugin install gaphunter@petrbui-skills
+```
+Then type `/gaphunter:gaphunter`.
+
 <details>
 <summary>Manual install (Claude Code, Gemini CLI, other agents)</summary>
 
@@ -60,9 +67,10 @@ Copy the `skills/gaphunter` folder to your agent's skills directory.
 - **Finds your gaps** — scans your git history (Light Mode) or codebase (Deep Mode) to detect what you actually use but don't fully understand
 - **Placement test** — 3 cold challenges on first run to calibrate gap priority. Honest difficulty from day one.
 - **Teaches it** — one concept at a time, calibrated to your role and teaching style
-- **Verifies retention** — comprehension check after every lesson: explain it back in your own words
+- **Verifies retention** — one sharp question after every lesson, then explain it back in your own words to earn ★★★
+- **Grill Mode** — `grill me [concept]`: relentless one-at-a-time questions, no hints, until your knowledge runs out. Every edge found lands in your gap list.
 - **Tracks mastery** — ★ / ★★ / ★★★ stars with SM-2 spaced repetition. Due concepts resurface automatically so you don't forget what you learned.
-- **Hunts weak spots** — The Ambush: surprise retests on concepts you thought you mastered
+- **Hunts weak spots** — The Ambush: surprise retests on concepts you thought you mastered, mixed with what you just learned
 - **Boss Fight** — when your gap list empties, GapHunter ambushes every ★★★ back-to-back. Pass the threshold → level up and unlock a new gap pack. Fail → SM-2 penalty, back to work.
 - **Level system** — progress through Dev / AI / Security / PM / QA / Designer tracks, all converging on Founder
 - **Keeps you coming back** — streaks, 30+ achievements, session close hook with your next goal
@@ -110,6 +118,7 @@ Copy the `skills/gaphunter` folder to your agent's skills directory.
 | `skip [concept]` | Quick verify → mark as known |
 | `vocab [term]` | Plain-English definition, no full lesson |
 | `ambush me` | Fire The Ambush now |
+| `grill me [concept]` | Question you until the edge of your knowledge — edges become gaps |
 | `boss fight` | Trigger Boss Fight — ambushes every ★★★ back-to-back |
 | `my progress` | Show dashboard |
 | `export session` | Generate NotebookLM digest |

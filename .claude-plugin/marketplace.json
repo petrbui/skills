@@ -1,0 +1,11 @@
+{
+  "name": "petrbui-skills",
+  "owner": { "name": "Petr Bui" },
+  "plugins": [
+    {
+      "name": "gaphunter",
+      "source": "./",
+      "description": "Adaptive AI teacher that hunts your knowledge gaps — spaced repetition, The Ambush, Grill Mode, Boss Fights."
+    }
+  ]
+}

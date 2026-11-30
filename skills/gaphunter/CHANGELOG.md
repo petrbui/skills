@@ -9,12 +9,16 @@ Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [Semantic 
 ## [2.1.0] — 2026-11-30
 
 ### Changed
-- **Progressive loading**: `SKILL.md` cut from ~30K to under 20K characters. Boss Fight, Track Expansion and role starter packs moved to `references/tracks.md`; Adding a Repo, Scanning and Platform Notes moved to `references/deep-mode.md`. Text moved verbatim — no rule changes. Loaded only when needed, which helps small-context models (#1).
+- **Progressive loading**: `SKILL.md` cut from ~30K to under 20K characters. Boss Fight, Track Expansion and role starter packs moved to `references/tracks.md`; Adding a Repo, Scanning and Platform Notes moved to `references/deep-mode.md`. Text moved verbatim. Three duplicated sentences removed from `SKILL.md` to stay under the limit. Loaded only when needed, which helps small-context models (#1).
 - **Fallback**: if reference files can't be read, GapHunter says so once, builds a starter pack itself and runs as Light Mode.
 - **Description**: added "Use when…" trigger wording.
 - **Hero image**: 6.4 MB PNG inside the skill folder replaced by a compressed JPEG in `assets/` — installs no longer copy it.
 
 ### Added
+- **Grill Mode**: `grill me [concept]` — one question at a time, no hints, branch by branch until knowledge runs out (max 4 branches / 10 questions). Each edge is written to GAPS. Diagnostic only: no stars, no SM-2 change. New achievement: Grilled 🥉. Lives in `references/grill.md`.
+- **Teach-back gate**: ★★★ now requires explaining the concept back in two sentences after a correct Confirm answer. Correct but vague or parroted → ★★.
+- **Interleaving**: The Ambush asks how the probed concept interacts with one taught this session, when they relate.
+- **Claude Code plugin**: `.claude-plugin/plugin.json` + `marketplace.json` — install with `/plugin marketplace add petrbui/skills`.
 - **`my progress`** command now defined in `SKILL.md` (was documented in README only).
 - **Validation**: `scripts/validate.py` checks frontmatter, the 20K limit, reference links and version/changelog match.
 
