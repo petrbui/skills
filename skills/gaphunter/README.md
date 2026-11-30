@@ -43,16 +43,14 @@ Copy the whole `skills/gaphunter` folder — `SKILL.md` needs its `references/` 
 
 **Claude Code**
 ```bash
-git clone --depth 1 https://github.com/petrbui/skills /tmp/petrbui-skills
-mkdir -p ~/.claude/skills
-cp -r /tmp/petrbui-skills/skills/gaphunter ~/.claude/skills/
+tmp=$(mktemp -d) && git clone --depth 1 https://github.com/petrbui/skills "$tmp" \
+  && mkdir -p ~/.claude/skills && cp -r "$tmp/skills/gaphunter" ~/.claude/skills/
 ```
 
 **Gemini CLI**
 ```bash
-git clone --depth 1 https://github.com/petrbui/skills /tmp/petrbui-skills
-mkdir -p ~/.gemini/skills
-cp -r /tmp/petrbui-skills/skills/gaphunter ~/.gemini/skills/
+tmp=$(mktemp -d) && git clone --depth 1 https://github.com/petrbui/skills "$tmp" \
+  && mkdir -p ~/.gemini/skills && cp -r "$tmp/skills/gaphunter" ~/.gemini/skills/
 ```
 
 **Cursor / GitHub Copilot / JetBrains AI / Other**

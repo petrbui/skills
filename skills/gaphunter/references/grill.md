@@ -9,7 +9,7 @@ Loaded on demand from `SKILL.md`. Security Rules, Tone and Depth calibration in 
 ## Flow
 
 1. Announce: "🔥 GRILL — [concept]. I ask, you answer. No hints. `stop` anytime."
-2. Plan a question tree privately — never show it. Root: what it is and what problem it solves. Branches: how it works underneath · when it breaks · alternatives and tradeoffs · where it shows up in their stack (Deep Mode: their own code, `file:line`).
+2. Plan a question tree privately — never show it. Root: what it is and what problem it solves. Branches: how it works underneath · when it breaks · alternatives and tradeoffs · where it shows up in their stack (Deep Mode: cite `file:line` from the last scan only — never open files for a grill).
 3. Ask **one question at a time**. Wait for the answer.
 4. Never suggest an answer. Never reveal the correct answer mid-grill. Acknowledge with at most two words ("Solid." / "Noted.") and move on.
 

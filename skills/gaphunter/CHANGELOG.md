@@ -22,6 +22,11 @@ Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [Semantic 
 - **`my progress`** command now defined in `SKILL.md` (was documented in README only).
 - **Validation**: `scripts/validate.py` checks frontmatter, the 20K limit, reference links and version/changelog match.
 
+### Security
+- Secret-file exclusion (`.env`, keys, tokens, credentials) is now in the always-loaded Security Rules, not only in the Deep Mode reference file.
+- Grill Mode never opens files — it only cites findings from the last Deep Mode scan.
+- Manual install uses `mktemp -d` instead of a fixed `/tmp` path.
+
 ### Fixed
 - **Manual install**: README pointed at a 404 URL (`main/gaphunter/SKILL.md`); now copies the full skill folder.
 - **`.snyk`**: issue codes `WO11`/`WO12` (letter O) corrected to `W011`/`W012`.
