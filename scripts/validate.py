@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate every skill under skills/. Exits non-zero on the first broken rule set."""
+import json
 import pathlib
 import re
 import sys
@@ -35,6 +36,13 @@ for skill_md in sorted(pathlib.Path("skills").glob("*/SKILL.md")):
         top = re.search(r"^## \[([^\]]+)\]", changelog.read_text(encoding="utf-8"), re.M)
         if not top or top.group(1) != meta["version"]:
             fail(f"version {meta['version']} != newest CHANGELOG entry {top.group(1) if top else None}")
+
+plugin_json = pathlib.Path(".claude-plugin/plugin.json")
+if plugin_json.is_file():
+    plugin = json.loads(plugin_json.read_text(encoding="utf-8"))
+    skill_md = pathlib.Path("skills") / plugin["name"] / "SKILL.md"
+    if skill_md.is_file() and f"\nversion: {plugin.get('version')}\n" not in skill_md.read_text(encoding="utf-8"):
+        errors.append(f"{plugin_json}: version {plugin.get('version')} != version in {skill_md}")
 
 print("\n".join(errors) or "all skills valid")
 sys.exit(1 if errors else 0)

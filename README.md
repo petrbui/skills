@@ -25,6 +25,13 @@ The adaptive AI teacher that finds your weak spots and fills them — for develo
 npx skills add https://github.com/petrbui/skills --skill gaphunter -g -y
 ```
 
+Claude Code plugin:
+
+```
+/plugin marketplace add petrbui/skills
+/plugin install gaphunter@petrbui-skills
+```
+
 ---
 
 ## Install All

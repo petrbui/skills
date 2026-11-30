@@ -1,0 +1,10 @@
+{
+  "name": "gaphunter",
+  "description": "Adaptive AI teacher that hunts your knowledge gaps — spaced repetition, The Ambush, Grill Mode, Boss Fights.",
+  "version": "2.1.0",
+  "author": { "name": "Petr Bui", "url": "https://github.com/petrbui" },
+  "homepage": "https://github.com/petrbui/skills/tree/main/skills/gaphunter",
+  "repository": "https://github.com/petrbui/skills",
+  "license": "MIT",
+  "keywords": ["learning", "teaching", "spaced-repetition"]
+}
