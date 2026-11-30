@@ -6,6 +6,14 @@ Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [Semantic 
 
 ---
 
+## [2.1.1] — 2026-11-30
+
+### Fixed
+- **Grill Mode star check**: a mastered concept with 2+ edges found now drops one star with the usual SM-2 penalty. Before, a concept could stay ★★★ with four open edges in GAPS.
+- **MASTERED format**: multiple entries are explicitly ` · `-separated (was unspecified).
+
+---
+
 ## [2.1.0] — 2026-11-30
 
 ### Changed
