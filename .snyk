@@ -2,7 +2,7 @@
 version: v1.25.0
 
 ignore:
-  WO11:
+  W011:
     - '*':
         reason: >
           Deep Mode reads third-party repo content by explicit user consent only.
@@ -10,7 +10,7 @@ ignore:
           Files containing instruction-like text are skipped.
           Users configure which repos to scan — no auto-discovery.
         expires: 2099-01-01T00:00:00.000Z
-  WO12:
+  W012:
     - '*':
         reason: >
           GitHub API endpoints are called at runtime to scan user-configured repos.
