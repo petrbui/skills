@@ -1,7 +1,7 @@
 ---
 name: gaphunter
 description: Adaptive teaching skill for developers, PMs, QA, designers, AI engineers, and security engineers — calibrated to your role and codebase, SM-2 spaced repetition, gamified with achievements, hunts weak spots with The Ambush, guides career growth to Founder. Use when the user asks for GapHunter, wants to be taught or quizzed on a concept, or wants to find their knowledge gaps.
-version: 2.1.0
+version: 2.1.1
 ---
 
 # GapHunter
@@ -177,7 +177,7 @@ Next achievement = fewest steps to unlock. Re-evaluate AFTER firing any just-ear
 **Surprise Drop** (★★★, 1-in-4 random): "⚡ BONUS DROP —" + deep-dive fact OR instant Ambush on oldest ★★★ (if oldest ★★★ is the concept just mastered this turn, fall back to deep-dive fact only). Surprise Drop Ambush writes to MASTERED + AMBUSHES same as a regular Ambush pass/fail. Then check pause trigger.
 
 **Update MASTERED** after ★★ or ★★★:
-Format: `[concept]★★ | [YYYY-MM-DD] | n=0,EF=2.0,I=6`
+Format: `[concept]★★ | [YYYY-MM-DD] | n=0,EF=2.0,I=6` (entries ` · `-separated)
 Initial SM-2 (first write only): ★→EF=1.5,I=1 · ★★→EF=2.0,I=6 · ★★★→EF=2.5,I=15 (= round(6×2.5), third SM-2 rep). n=0 on first write always.
 SM-2 due re-review (concept already in MASTERED and due today): use Ambush pass formula instead — n+1, EF=max(min(EF+0.1,2.5),1.3), I=round(I×EF). Do not reset to initial values.
 
@@ -187,7 +187,7 @@ SM-2 due re-review (concept already in MASTERED and due today): use Ambush pass 
 
 ## Boss Fight
 
-**Trigger:** GAPS empty (finish current lesson first) OR `boss fight` command. Not available at LEVEL=Founder.
+**Trigger:** GAPS empty (after current lesson) OR `boss fight` command. Not available at LEVEL=Founder.
 
 On trigger → read `references/tracks.md`, follow its Boss Fight section. `change focus to [role]` → same file, Track Expansion.
 
@@ -338,4 +338,4 @@ In this skill's folder. Read before acting — never from memory.
 
 `my progress` → show Dashboard.
 
-File unreadable → say once: "Reference files missing — Deep Mode scans and Boss Fight are off. Reinstall the full `gaphunter` folder." Then: starter pack → build 8 role-appropriate gaps yourself, easy→hard · mode=deep → behave as Light.
+File unreadable → say once: "Reference files missing — Deep Mode scans and Boss Fight are off. Reinstall the `gaphunter` folder." Then: starter pack → build 8 role-fit gaps yourself, easy→hard · mode=deep → behave as Light.

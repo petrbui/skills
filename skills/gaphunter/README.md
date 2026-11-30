@@ -66,7 +66,7 @@ Copy the `skills/gaphunter` folder to your agent's skills directory.
 - **Placement test** — 3 cold challenges on first run to calibrate gap priority. Honest difficulty from day one.
 - **Teaches it** — one concept at a time, calibrated to your role and teaching style
 - **Verifies retention** — one sharp question after every lesson, then explain it back in your own words to earn ★★★
-- **Grill Mode** — `grill me [concept]`: relentless one-at-a-time questions, no hints, until your knowledge runs out. Every edge found lands in your gap list.
+- **Grill Mode** — `grill me [concept]`: relentless one-at-a-time questions, no hints, until your knowledge runs out. Every edge found lands in your gap list; two or more edges on a mastered concept cost it a star.
 - **Tracks mastery** — ★ / ★★ / ★★★ stars with SM-2 spaced repetition. Due concepts resurface automatically so you don't forget what you learned.
 - **Hunts weak spots** — The Ambush: surprise retests on concepts you thought you mastered, mixed with what you just learned
 - **Boss Fight** — when your gap list empties, GapHunter ambushes every ★★★ back-to-back. Pass the threshold → level up and unlock a new gap pack. Fail → SM-2 penalty, back to work.

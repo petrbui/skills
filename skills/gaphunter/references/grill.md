@@ -4,7 +4,7 @@ Loaded on demand from `SKILL.md`. Security Rules, Tone and Depth calibration in 
 
 `grill me [concept]` → relentless questioning on one concept to find where the user's knowledge stops. `grill me` with no concept → use the most recently taught concept; none → ask which.
 
-**Purpose:** diagnosis, not teaching. Every edge found becomes a gap. No teaching, no hints, no stars during the grill.
+**Purpose:** diagnosis, not teaching. Every edge found becomes a gap. No teaching, no hints, no stars awarded during the grill.
 
 ## Flow
 
@@ -33,6 +33,8 @@ Edges: [edge 1] · [edge 2]
 
 Zero edges → "No edges found. You own this." No writes except the achievement.
 
+**Star check:** concept is in MASTERED and the grill found 2+ edges → drop one star (floor=★, never remove the entry) and say: "[concept] drops to [new stars] — [N] edges found." 0–1 edges, or concept not in MASTERED → stars unchanged.
+
 Then: "Fix the top edge now? (yes / later)". yes → run Teaching a Concept on that gap as normal. later → dashboard.
 
 ## Progress file writes
@@ -42,7 +44,8 @@ Partial update, same rule as `SKILL.md`.
 | Event | Fields to update |
 |-------|-----------------|
 | Grill finished | GAPS (add each edge as `[concept]: [edge]`, top priority, skip if already in GAPS or MASTERED) · ACHIEVEMENTS |
+| Grill finished, mastered concept, 2+ edges | also MASTERED (drop one star; SM-2: n=0, EF=max(EF−0.2,1.3), I=1; date = today) |
 
-Never touched by a grill: MASTERED, SM-2 values, stars, CONCEPTS-THIS-SESSION, STREAK, AMBUSHES.
+Never touched by a grill: CONCEPTS-THIS-SESSION, STREAK, AMBUSHES. MASTERED only by the star check above.
 
 **Achievement:** first grill finished · Grilled · 🥉 (once only — check ACHIEVEMENTS; slug `grilled`).
